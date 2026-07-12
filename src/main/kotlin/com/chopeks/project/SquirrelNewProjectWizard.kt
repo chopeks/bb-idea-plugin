@@ -1,14 +1,12 @@
 package com.chopeks.project
 
 import com.chopeks.SquirrelIcons
-import com.chopeks.project.compose.HelloCompose
 import com.intellij.ide.util.projectWizard.WizardContext
 import com.intellij.ide.wizard.NewProjectWizardStep
 import com.intellij.ide.wizard.language.LanguageGeneratorNewProjectWizard
 import com.intellij.openapi.observable.properties.PropertyGraph
 import com.intellij.openapi.util.UserDataHolder
 import com.intellij.ui.dsl.builder.Panel
-import org.jetbrains.jewel.bridge.JewelComposePanel
 import javax.swing.Icon
 
 class SquirrelNewProjectWizard : LanguageGeneratorNewProjectWizard {
@@ -39,9 +37,7 @@ class SquirrelNewProjectWizard : LanguageGeneratorNewProjectWizard {
 
 			override fun setupUI(builder: Panel) {
 				builder.panel {
-					JewelComposePanel {
-						HelloCompose()
-					}
+
 				}
 			}
 

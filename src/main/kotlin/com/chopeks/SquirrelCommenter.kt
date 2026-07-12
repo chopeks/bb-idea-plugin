@@ -15,5 +15,5 @@ class SquirrelCommenter : CodeDocumentationAwareCommenter {
 	override fun getDocumentationCommentLinePrefix() = "*"
 	override fun getDocumentationCommentSuffix() = "*/"
 	override fun isDocumentationComment(element: PsiComment) = element.tokenType === SquirrelTokenTypesSets.MULTI_LINE_DOC_COMMENT
-	override fun getDocumentationCommentTokenType() = SquirrelTokenTypesSets.MULTI_LINE_DOC_COMMENT!!
+	override fun getDocumentationCommentTokenType() = SquirrelTokenTypesSets.MULTI_LINE_DOC_COMMENT
 }

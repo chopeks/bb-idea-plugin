@@ -2,12 +2,10 @@ plugins {
 	id("java")
 	alias(libs.plugins.kotlin.jvm)
 	alias(libs.plugins.intellij)
-	alias(libs.plugins.jetbrainsCompose)
-	alias(libs.plugins.compose.compiler)
 }
 
 group = "com.chopeks"
-version = "1.1.0"
+version = "1.1.1"
 
 configurations.all {
 	exclude("org.jetbrains.compose.material")
@@ -28,19 +26,9 @@ sourceSets["main"].java.srcDirs("src/main/kotlin", "src/main/gen")
 
 dependencies {
 	intellijPlatform {
-		intellijIdeaCommunity("2025.1")
+		intellijIdea("2026.1")
 		bundledPlugin("com.intellij.java")
-	}
-	implementation("org.jetbrains.jewel:jewel-ide-laf-bridge-242:0.27.0")
-	implementation(compose.desktop.currentOs) {
-		exclude(group = "org.jetbrains.compose.material")
-		exclude(group = "org.jetbrains.kotlinx")
-	}
-	implementation("androidx.lifecycle:lifecycle-runtime-desktop:2.8.7") {
-		exclude(group = "org.jetbrains.kotlinx")
-	}
-	implementation("androidx.lifecycle:lifecycle-common-jvm:2.8.7") {
-		exclude(group = "org.jetbrains.kotlinx")
+//		bundledPlugin("org.intellij.intelliLang") // language injections, TODO?
 	}
 }
 
@@ -48,7 +36,7 @@ intellijPlatform {
 	buildSearchableOptions = true
 	pluginConfiguration {
 		ideaVersion {
-			sinceBuild = "251"
+			sinceBuild = "261"
 			untilBuild = "999"
 		}
 
@@ -60,16 +48,13 @@ intellijPlatform {
 
 tasks {
 	withType<JavaCompile> {
-		sourceCompatibility = "17"
-		targetCompatibility = "17"
-	}
-	withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
-		kotlinOptions.jvmTarget = "17"
+		sourceCompatibility = "21"
+		targetCompatibility = "21"
 	}
 }
 
 kotlin {
-	jvmToolchain(17)
+	jvmToolchain(21)
 	sourceSets {
 		all {
 			languageSettings {

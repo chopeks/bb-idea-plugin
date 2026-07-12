@@ -1,6 +1,5 @@
 package com.chopeks.inspection
 
-import ai.grazie.utils.isLowercase
 import com.chopeks.psi.SquirrelTableExpression
 import com.chopeks.psi.SquirrelTableItem
 import com.intellij.codeInspection.InspectionManager
@@ -42,7 +41,7 @@ class TableInspection : LocalInspectionTool() {
 				if (!seenVariables.add(variableName)) {
 					problemDescriptors.add(manager.error(tableItem, "Duplicated variable '$variableName' found in table", isOnTheFly))
 				}
-				if (variableName.isLowercase() && isMtable) {
+				if (variableName.first().isLowerCase() && isMtable) {
 					problemDescriptors.add(manager.warn(tableItem.children.first(), "By convention table key '$variableName' should be uppercase.", isOnTheFly))
 				}
 			}

@@ -8,10 +8,10 @@ import com.intellij.openapi.vfs.toNioPathOrNull
 import com.intellij.psi.PsiFile
 import com.intellij.psi.util.PsiTreeUtil
 import com.jetbrains.rd.framework.base.deepClonePolymorphic
-import okio.Path.Companion.toPath
 import java.nio.file.Path
 import java.nio.file.Paths
 import kotlin.io.path.exists
+import kotlin.io.path.relativeTo
 
 /**
  * Checks if given file is either of:
@@ -52,9 +52,9 @@ val PsiFile.inheritanceScript: SquirrelStringLiteral?
 
 val PsiFile.sourceDirs: List<String>
 	get() {
-		val basePath = project.basePath!!.toPath(true)
+		val basePath = Path.of(project.basePath!!)
 		return ProjectRootManager.getInstance(project).contentSourceRoots.mapNotNull {
-			it.path.toPath(true).relativeTo(basePath).toString()
+			Path.of(it.path).relativeTo(basePath).toString()
 		}
 	}
 
