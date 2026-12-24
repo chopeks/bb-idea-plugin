@@ -1,7 +1,7 @@
 <idea-plugin url="https://github.com/chopeks/bb-idea-plugin">
     <id>com.chopeks.bbmodding</id>
     <name>BB Modding</name>
-    <version>1.0.0</version>
+    <version>1.1.2</version>
     <vendor email="dont@bother.me" url="https://www.lol.wtf/">chopeks</vendor>
 
     <description><![CDATA[

@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.chopeks"
-version = "1.1.1"
+version = "1.1.2"
 
 configurations.all {
 	exclude("org.jetbrains.compose.material")
@@ -15,18 +15,19 @@ repositories {
 	mavenCentral()
 	intellijPlatform {
 		defaultRepositories()
+		snapshots()
 	}
 	gradlePluginPortal()
 	google()
-	maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
-	maven("https://packages.jetbrains.team/maven/p/kpm/public")
 }
 
 sourceSets["main"].java.srcDirs("src/main/kotlin", "src/main/gen")
 
 dependencies {
 	intellijPlatform {
-		intellijIdea("2026.1")
+		intellijIdea("2026.3") {
+			useInstaller.set(false)
+		}
 		bundledPlugin("com.intellij.java")
 //		bundledPlugin("org.intellij.intelliLang") // language injections, TODO?
 	}
@@ -36,7 +37,7 @@ intellijPlatform {
 	buildSearchableOptions = true
 	pluginConfiguration {
 		ideaVersion {
-			sinceBuild = "261"
+			sinceBuild = "263"
 			untilBuild = "999"
 		}
 
@@ -48,13 +49,13 @@ intellijPlatform {
 
 tasks {
 	withType<JavaCompile> {
-		sourceCompatibility = "21"
-		targetCompatibility = "21"
+		sourceCompatibility = "25"
+		targetCompatibility = "25"
 	}
 }
 
 kotlin {
-	jvmToolchain(21)
+	jvmToolchain(25)
 	sourceSets {
 		all {
 			languageSettings {

@@ -5,6 +5,7 @@ import com.intellij.application.options.IndentOptionsEditor
 import com.intellij.application.options.SmartIndentOptionsEditor
 import com.intellij.lang.Language
 import com.intellij.psi.codeStyle.CodeStyleSettingsCustomizable
+import com.intellij.psi.codeStyle.CodeStyleSettingsCustomizableOptions
 import com.intellij.psi.codeStyle.CommonCodeStyleSettings
 import com.intellij.psi.codeStyle.LanguageCodeStyleSettingsProvider
 
@@ -39,124 +40,133 @@ class SquirrelLanguageCodeStyleSettingsProvider : LanguageCodeStyleSettingsProvi
 	}
 
 	override fun customizeSettings(consumer: CodeStyleSettingsCustomizable, settingsType: SettingsType) {
-		if (settingsType == SettingsType.SPACING_SETTINGS) {
-			consumer.showStandardOptions(*standardSpacingSettings)
-			consumer.showCustomOption(
-				SquirrelCodeStyleSettings::class.java,
-				"SPACE_BEFORE_FUNCTION_EXPRESSION_PARENTHESES",
-				"Function expression",
-				CodeStyleSettingsCustomizable.SPACES_BEFORE_PARENTHESES,
-				CodeStyleSettingsCustomizable.OptionAnchor.AFTER,
-				"SPACE_BEFORE_METHOD_PARENTHESES"
-			)
-			consumer.showCustomOption(
-				SquirrelCodeStyleSettings::class.java,
-				"SPACE_BEFORE_FOREACH_PARENTHESES",
-				"'foreach' parentheses",
-				CodeStyleSettingsCustomizable.SPACES_BEFORE_PARENTHESES,
-				CodeStyleSettingsCustomizable.OptionAnchor.AFTER,
-				"SPACE_BEFORE_FOR_PARENTHESES"
-			)
-			consumer.showCustomOption(
-				SquirrelCodeStyleSettings::class.java,
-				"SPACE_BEFORE_FOREACH_LBRACE",
-				"'foreach' left brace",
-				CodeStyleSettingsCustomizable.SPACES_BEFORE_LEFT_BRACE,
-				CodeStyleSettingsCustomizable.OptionAnchor.AFTER,
-				"SPACE_BEFORE_FOR_LBRACE"
-			)
-			consumer.showCustomOption(
-				SquirrelCodeStyleSettings::class.java,
-				"SPACE_WITHIN_FOREACH_PARENTHESES",
-				"'foreach' parentheses",
-				CodeStyleSettingsCustomizable.SPACES_WITHIN,
-				CodeStyleSettingsCustomizable.OptionAnchor.AFTER,
-				"SPACE_WITHIN_FOR_PARENTHESES"
-			)
-			consumer.showCustomOption(
-				SquirrelCodeStyleSettings::class.java,
-				"SPACE_WITHIN_EMPTY_BRACES",
-				"Empty code braces",
-				CodeStyleSettingsCustomizable.SPACES_WITHIN,
-				CodeStyleSettingsCustomizable.OptionAnchor.AFTER,
-				"SPACE_WITHIN_BRACES"
-			)
-			consumer.showCustomOption(
-				SquirrelCodeStyleSettings::class.java,
-				"SPACE_WITHIN_EMPTY_BRACKETS",
-				"Empty brackets",
-				CodeStyleSettingsCustomizable.SPACES_WITHIN,
-				CodeStyleSettingsCustomizable.OptionAnchor.AFTER,
-				"SPACE_WITHIN_BRACKETS"
-			)
-			consumer.renameStandardOption("SPACE_BEFORE_METHOD_CALL_PARENTHESES", "Function call parentheses")
-			consumer.renameStandardOption("SPACE_BEFORE_METHOD_PARENTHESES", "Function declaration parentheses")
-			consumer.renameStandardOption("SPACE_BEFORE_METHOD_LBRACE", "Function left brace")
-			consumer.renameStandardOption("SPACE_WITHIN_METHOD_CALL_PARENTHESES", "Function call parentheses")
-			consumer.renameStandardOption("SPACE_WITHIN_EMPTY_METHOD_CALL_PARENTHESES", "Empty function call parentheses")
-			consumer.renameStandardOption("SPACE_WITHIN_METHOD_PARENTHESES", "Function declaration parentheses")
-			consumer.renameStandardOption("SPACE_WITHIN_EMPTY_METHOD_PARENTHESES", "Empty function declaration parentheses")
-		} else if (settingsType == SettingsType.BLANK_LINES_SETTINGS) {
-			consumer.showStandardOptions(*standardBlankLinesSettings)
-		} else if (settingsType == SettingsType.WRAPPING_AND_BRACES_SETTINGS) {
-			consumer.showStandardOptions(*standardWrappingAndBracesSettings)
+		when (settingsType) {
+			SettingsType.SPACING_SETTINGS -> {
+				val customizableOptions = CodeStyleSettingsCustomizableOptions.getInstance()
+				consumer.showStandardOptions(*standardSpacingSettings)
+				consumer.showCustomOption(
+					SquirrelCodeStyleSettings::class.java,
+					"SPACE_BEFORE_FUNCTION_EXPRESSION_PARENTHESES",
+					"Function expression",
+					customizableOptions.SPACES_BEFORE_PARENTHESES,
+					CodeStyleSettingsCustomizable.OptionAnchor.AFTER,
+					"SPACE_BEFORE_METHOD_PARENTHESES"
+				)
+				consumer.showCustomOption(
+					SquirrelCodeStyleSettings::class.java,
+					"SPACE_BEFORE_FOREACH_PARENTHESES",
+					"'foreach' parentheses",
+					customizableOptions.SPACES_BEFORE_PARENTHESES,
+					CodeStyleSettingsCustomizable.OptionAnchor.AFTER,
+					"SPACE_BEFORE_FOR_PARENTHESES"
+				)
+				consumer.showCustomOption(
+					SquirrelCodeStyleSettings::class.java,
+					"SPACE_BEFORE_FOREACH_LBRACE",
+					"'foreach' left brace",
+					customizableOptions.SPACES_BEFORE_LEFT_BRACE,
+					CodeStyleSettingsCustomizable.OptionAnchor.AFTER,
+					"SPACE_BEFORE_FOR_LBRACE"
+				)
+				consumer.showCustomOption(
+					SquirrelCodeStyleSettings::class.java,
+					"SPACE_WITHIN_FOREACH_PARENTHESES",
+					"'foreach' parentheses",
+					customizableOptions.SPACES_WITHIN,
+					CodeStyleSettingsCustomizable.OptionAnchor.AFTER,
+					"SPACE_WITHIN_FOR_PARENTHESES"
+				)
+				consumer.showCustomOption(
+					SquirrelCodeStyleSettings::class.java,
+					"SPACE_WITHIN_EMPTY_BRACES",
+					"Empty code braces",
+					customizableOptions.SPACES_WITHIN,
+					CodeStyleSettingsCustomizable.OptionAnchor.AFTER,
+					"SPACE_WITHIN_BRACES"
+				)
+				consumer.showCustomOption(
+					SquirrelCodeStyleSettings::class.java,
+					"SPACE_WITHIN_EMPTY_BRACKETS",
+					"Empty brackets",
+					customizableOptions.SPACES_WITHIN,
+					CodeStyleSettingsCustomizable.OptionAnchor.AFTER,
+					"SPACE_WITHIN_BRACKETS"
+				)
+				consumer.renameStandardOption("SPACE_BEFORE_METHOD_CALL_PARENTHESES", "Function call parentheses")
+				consumer.renameStandardOption("SPACE_BEFORE_METHOD_PARENTHESES", "Function declaration parentheses")
+				consumer.renameStandardOption("SPACE_BEFORE_METHOD_LBRACE", "Function left brace")
+				consumer.renameStandardOption("SPACE_WITHIN_METHOD_CALL_PARENTHESES", "Function call parentheses")
+				consumer.renameStandardOption("SPACE_WITHIN_EMPTY_METHOD_CALL_PARENTHESES", "Empty function call parentheses")
+				consumer.renameStandardOption("SPACE_WITHIN_METHOD_PARENTHESES", "Function declaration parentheses")
+				consumer.renameStandardOption("SPACE_WITHIN_EMPTY_METHOD_PARENTHESES", "Empty function declaration parentheses")
+			}
+			SettingsType.BLANK_LINES_SETTINGS -> {
+				consumer.showStandardOptions(*standardBlankLinesSettings)
+			}
+			SettingsType.WRAPPING_AND_BRACES_SETTINGS -> {
+				consumer.showStandardOptions(*standardWrappingAndBracesSettings)
 
-			//            consumer.showCustomOption(
-//                    SquirrelCodeStyleSettings.class,
-//                    "ENUM_WRAP",
-//                    "Enums",
-//                    null, CodeStyleSettingsCustomizable.WRAP_OPTIONS, CodeStyleSettingsCustomizable.WRAP_VALUES
-//            );
-//            consumer.showCustomOption(
-//                    SquirrelCodeStyleSettings.class,
-//                    "ENUM_LBRACE_ON_NEXT_LINE",
-//                    "New line after '{'",
-//                    "Enums"
-//            );
-//            consumer.showCustomOption(
-//                    SquirrelCodeStyleSettings.class,
-//                    "ENUM_RBRACE_ON_NEXT_LINE",
-//                    "Place '}' on new line",
-//                    "Enums"
-//            );
-//
-//            consumer.showCustomOption(
-//                    SquirrelCodeStyleSettings.class,
-//                    "TABLE_WRAP",
-//                    "Tables",
-//                    null, CodeStyleSettingsCustomizable.WRAP_OPTIONS, CodeStyleSettingsCustomizable.WRAP_VALUES
-//            );
-//            consumer.showCustomOption(
-//                    SquirrelCodeStyleSettings.class,
-//                    "TABLE_LBRACE_ON_NEXT_LINE",
-//                    "New line after '{'",
-//                    "Tables"
-//            );
-//            consumer.showCustomOption(
-//                    SquirrelCodeStyleSettings.class,
-//                    "TABLE_RBRACE_ON_NEXT_LINE",
-//                    "Place '}' on new line",
-//                    "Tables"
-//            );
-//
-//            consumer.showCustomOption(
-//                    SquirrelCodeStyleSettings.class,
-//                    "CLASS_ATTRIBUTES_WRAP",
-//                    "Class attributes",
-//                    "Classes", CodeStyleSettingsCustomizable.WRAP_OPTIONS, CodeStyleSettingsCustomizable.WRAP_VALUES
-//            );
-//            consumer.showCustomOption(
-//                    SquirrelCodeStyleSettings.class,
-//                    "CLASS_ATTRIBUTE_LBRACE_ON_NEXT_LINE",
-//                    "New line after '</'",
-//                    "Classes"
-//            );
-//            consumer.showCustomOption(
-//                    SquirrelCodeStyleSettings.class,
-//                    "CLASS_ATTRIBUTE_RBRACE_ON_NEXT_LINE",
-//                    "Place '/>' on new line",
-//                    "Classes"
-//            );
+				//            consumer.showCustomOption(
+	//                    SquirrelCodeStyleSettings.class,
+	//                    "ENUM_WRAP",
+	//                    "Enums",
+	//                    null, CodeStyleSettingsCustomizable.WRAP_OPTIONS, CodeStyleSettingsCustomizable.WRAP_VALUES
+	//            );
+	//            consumer.showCustomOption(
+	//                    SquirrelCodeStyleSettings.class,
+	//                    "ENUM_LBRACE_ON_NEXT_LINE",
+	//                    "New line after '{'",
+	//                    "Enums"
+	//            );
+	//            consumer.showCustomOption(
+	//                    SquirrelCodeStyleSettings.class,
+	//                    "ENUM_RBRACE_ON_NEXT_LINE",
+	//                    "Place '}' on new line",
+	//                    "Enums"
+	//            );
+	//
+	//            consumer.showCustomOption(
+	//                    SquirrelCodeStyleSettings.class,
+	//                    "TABLE_WRAP",
+	//                    "Tables",
+	//                    null, CodeStyleSettingsCustomizable.WRAP_OPTIONS, CodeStyleSettingsCustomizable.WRAP_VALUES
+	//            );
+	//            consumer.showCustomOption(
+	//                    SquirrelCodeStyleSettings.class,
+	//                    "TABLE_LBRACE_ON_NEXT_LINE",
+	//                    "New line after '{'",
+	//                    "Tables"
+	//            );
+	//            consumer.showCustomOption(
+	//                    SquirrelCodeStyleSettings.class,
+	//                    "TABLE_RBRACE_ON_NEXT_LINE",
+	//                    "Place '}' on new line",
+	//                    "Tables"
+	//            );
+	//
+	//            consumer.showCustomOption(
+	//                    SquirrelCodeStyleSettings.class,
+	//                    "CLASS_ATTRIBUTES_WRAP",
+	//                    "Class attributes",
+	//                    "Classes", CodeStyleSettingsCustomizable.WRAP_OPTIONS, CodeStyleSettingsCustomizable.WRAP_VALUES
+	//            );
+	//            consumer.showCustomOption(
+	//                    SquirrelCodeStyleSettings.class,
+	//                    "CLASS_ATTRIBUTE_LBRACE_ON_NEXT_LINE",
+	//                    "New line after '</'",
+	//                    "Classes"
+	//            );
+	//            consumer.showCustomOption(
+	//                    SquirrelCodeStyleSettings.class,
+	//                    "CLASS_ATTRIBUTE_RBRACE_ON_NEXT_LINE",
+	//                    "Place '/>' on new line",
+	//                    "Classes"
+	//            );
+			}
+
+			SettingsType.INDENT_SETTINGS,
+			SettingsType.COMMENTER_SETTINGS,
+			SettingsType.LANGUAGE_SPECIFIC -> Unit
 		}
 	}
 
