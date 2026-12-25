@@ -6,7 +6,7 @@ Roughly based on original Squirrel plugin for Intellij [README.md](ORIGINAL_READ
 
 ## Installation
 
-* Get Intellij IDEA with version at least 2026.1
+* Get Intellij IDEA with version at least 2026.3
 * Uninstall old Squirrel IDE plugin
 * Download the latest zip from the [releases page](../../releases).
 * Follow the [install plugin from disk](https://www.jetbrains.com/help/idea/managing-plugins.html) instructions
@@ -63,3 +63,6 @@ It's MIT, feel free.
 
 * Run the Gradle `runIde` task which will start a new IntelliJ instance with the plugin installed.
 * Install [PsiViewer](https://plugins.jetbrains.com/plugin/227-psiviewer) on that instance to see how files are structured (`Tools | View PSI structure for Current File...`). It helps greatly when changing code in plugin.
+
+### Bundle
+`./gradlew buildPlugin`
