@@ -27,16 +27,16 @@ class SquirrelLanguageCodeStyleSettingsProvider : LanguageCodeStyleSettingsProvi
 		return BLANK_LINES_CODE_SAMPLE
 	}
 
-	override fun getIndentOptionsEditor(): IndentOptionsEditor? {
+	override fun getConfigurableId(): String {
+		return "preferences.SquirrelCodeStyleSettings"
+	}
+
+	override fun getIndentOptionsEditor(): IndentOptionsEditor {
 		return SmartIndentOptionsEditor()
 	}
 
-	override fun getDefaultCommonSettings(): CommonCodeStyleSettings {
-		val defaultSettings = CommonCodeStyleSettings(language)
-		val indentOptions = defaultSettings.initIndentOptions()
+	override fun customizeDefaults(commonSettings: CommonCodeStyleSettings, indentOptions: CommonCodeStyleSettings.IndentOptions) {
 		indentOptions.CONTINUATION_INDENT_SIZE = 4
-
-		return defaultSettings
 	}
 
 	override fun customizeSettings(consumer: CodeStyleSettingsCustomizable, settingsType: SettingsType) {
