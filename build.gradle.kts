@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.chopeks"
-version = "1.1.2"
+version = "1.1.3"
 
 configurations.all {
 	exclude("org.jetbrains.compose.material")
